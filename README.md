@@ -1,4 +1,4 @@
-# Mochi Todo 🐾
+# Mochi Todo 
 
 A glassy sticky-note todo that lives on your Windows desktop, with Mochi, a little cat who walks
 along your taskbar and cheers you on.
