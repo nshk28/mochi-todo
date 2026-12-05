@@ -1,0 +1,63 @@
+{
+  "name": "mochi-todo",
+  "productName": "Mochi Todo",
+  "version": "1.0.0",
+  "description": "A glassy desktop sticky-note todo with Mochi, a walking cat who pushes you to finish",
+  "author": "Mochi Todo",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "icon": "electron scripts/make-icon.js",
+    "dist": "powershell -ExecutionPolicy Bypass -File scripts/build-win.ps1"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "koffi": "^3.4.0"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.mochi.todo",
+    "productName": "Mochi Todo",
+    "copyright": "Mochi Todo",
+    "directories": {
+      "output": "dist",
+      "buildResources": "buildres"
+    },
+    "files": [
+      "package.json",
+      "main.js",
+      "glass.js",
+      "preload.js",
+      "note.html",
+      "note.css",
+      "note.js",
+      "buddy.html",
+      "buddy.js",
+      "confetti.html",
+      "confetti.js",
+      "quotes.js",
+      "assets/**"
+    ],
+    "asarUnpack": [
+      "node_modules/@koromix/**"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "packElevateHelper": false,
+      "runAfterFinish": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Mochi Todo",
+      "artifactName": "Mochi-Todo-Setup-${version}.exe"
+    }
+  }
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+  <title>Mochi Todo</title>
+  <link rel="stylesheet" href="note.css">
+</head>
+<body class="theme-dark">
+  <div class="card" id="card">
+    <header>
+      <div class="title" id="title" contenteditable="plaintext-only" spellcheck="false"></div>
+      <div class="spacer"></div>
+      <div class="actions">
+        <button class="icon" id="mochiBtn" title="Mochi: visits & timing">
+          <svg class="ic-paw" viewBox="0 0 24 24">
+            <ellipse cx="6.2" cy="10.2" rx="2" ry="2.6"/><ellipse cx="9.9" cy="6.2" rx="2" ry="2.6"/>
+            <ellipse cx="14.1" cy="6.2" rx="2" ry="2.6"/><ellipse cx="17.8" cy="10.2" rx="2" ry="2.6"/>
+            <path d="M12 11.6c-3 0-5.6 3.2-5.6 5.4 0 1.6 1.2 2.6 2.7 2.6 1.1 0 1.8-.6 2.9-.6s1.8.6 2.9.6c1.5 0 2.7-1 2.7-2.6 0-2.2-2.6-5.4-5.6-5.4z"/>
+            <path class="slash" d="M3.5 3.5l17 17"/>
+          </svg>
+        </button>
+        <button class="icon" id="themeBtn" title="Switch glass: dark, graphite, light">
+          <span class="swatch"></span>
+        </button>
+        <button class="icon" id="pinBtn" title="Pinned on top — click to sit on desktop">
+          <svg class="ic-pin" viewBox="0 0 24 24"><path d="M15 3.5l5.5 5.5-2.2.7-3.3 3.3.4 4.1-1.6 1.6-3.6-3.6L5.5 20 4 18.5l4.9-4.7-3.6-3.6 1.6-1.6 4.1.4 3.3-3.3z"/></svg>
+          <svg class="ic-desk" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2.5"/><path d="M9 20h6M12 16v4"/></svg>
+        </button>
+        <button class="icon" id="hideBtn" title="Hide (Ctrl+Alt+N brings it back)">
+          <svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="progress">
+      <div class="track"><div class="fill" id="fill"></div></div>
+      <span class="count" id="count">0/0</span>
+    </div>
+
+    <ul id="list"></ul>
+    <div class="empty" id="empty">Nothing here yet.<br>Add one tiny goal 🌱</div>
+
+    <figure class="quote" id="quote" title="Click for another quote">
+      <blockquote id="quoteText"></blockquote>
+      <figcaption id="quoteBy"></figcaption>
+    </figure>
+
+    <div class="add">
+      <span class="plus">+</span>
+      <input id="newTask" placeholder="Add a task…" maxlength="200" spellcheck="false" autocomplete="off">
+    </div>
+
+    <footer>
+      <span class="hint" id="hint"></span>
+      <button class="link" id="clearBtn">Clear done</button>
+    </footer>
+
+    <div class="pop" id="mochiPop" hidden>
+      <div class="pop-row">
+        <div>
+          <div class="pop-title">🐾 Mochi visits</div>
+          <div class="pop-sub" id="nextVisit"></div>
+        </div>
+        <button class="switch" id="mochiSwitch" role="switch" aria-checked="true" title="Turn Mochi's visits on or off"><span></span></button>
+      </div>
+      <div class="pop-label">Come and push me every</div>
+      <div class="chips" id="chips">
+        <button data-min="5">5 min</button>
+        <button data-min="10">10 min</button>
+        <button data-min="15">15 min</button>
+        <button data-min="30">30 min</button>
+        <button data-min="60">1 hr</button>
+        <button data-min="120">2 hr</button>
+      </div>
+      <label class="custom">
+        <span>Custom</span>
+        <input id="customMin" type="number" min="1" max="240" step="1" placeholder="45">
+        <span>min</span>
+        <button class="set" id="customSet">Set</button>
+      </label>
+      <button class="pop-btn" id="callNow">Call Mochi now</button>
+      <div class="pop-foot">Even when off, Mochi still shows up to celebrate when you finish everything 🎉</div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <div class="grip" id="grip" title="Drag to resize"></div>
+  </div>
+  <script src="quotes.js"></script>
+  <script src="note.js"></script>
+</body>
+</html>
